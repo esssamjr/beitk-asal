@@ -153,7 +153,8 @@
   }
 
   function normalizeImage(url) {
-    if (!url || !/^https?:\/\//i.test(url)) return '';
+    if (!url) return '';
+    if (!/^https?:\/\//i.test(url)) return url;
     var m = url.match(/drive\.google\.com\/file\/d\/([-\w]{10,})/) ||
             url.match(/drive\.google\.com\/open\?id=([-\w]{10,})/) ||
             url.match(/drive\.google\.com\/thumbnail\?id=([-\w]{10,})/) ||
