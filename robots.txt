@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /
+# beitk-asal store (private)
