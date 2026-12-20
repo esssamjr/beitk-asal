@@ -9,9 +9,13 @@
 
   /* fallback catalogue: used only if the sheet cannot be reached,
      so the page never renders empty */
-  /* مفيش كتالوج بديل مكتوب بالإيد هنا بقصد: لو الصفحة اتحمّلت من كاش قديم
-     أو المنتجات مقدرتش تتحمّل، منعرضش منتجات أو أسعار غلط — بنعرض رسالة تحديث */
-  var FALLBACK = [];
+  var FALLBACK = [
+    { name: 'ماكينة الحشو', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }, { label: 'اتنين', price: 649 }] },
+    { name: 'المفصلة', desc: '', image: '', options: [{ label: 'اتنين', price: 649 }] },
+    { name: 'الاسبراي', desc: '', image: '', options: [{ label: '٣ عبوات', price: 599 }] },
+    { name: 'القطاعة', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }] },
+    { name: 'المناديل', desc: '', image: '', options: [{ label: 'اتنين', price: 499 }, { label: 'تلاتة', price: 599 }] }
+  ];
 
   /* ---------- shipping ---------- */
   var TIERS = [
@@ -45,6 +49,7 @@
   function freeShip(sub) { return sub >= FREE_SHIP_MIN; }
   /* لينك قصير مقروء لكل منتج، متاخد من اسم صورة المنتج (images/spray-2.jpg => spray) */
   function slugOf(p) {
+    if (p && p.slug) return String(p.slug);
     var src = String((p && (p.image2 || p.image)) || '');
     var base = src.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-\d+$/, '');
     base = base.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -153,6 +158,7 @@
         image3: normalizeImage(get(9)),
         video: get(10),
         stock: (stockRaw !== '' && !isNaN(Number(stockRaw))) ? Number(stockRaw) : null,
+        slug: get(12),
         options: options,
         sort: (sortRaw && !isNaN(Number(sortRaw))) ? Number(sortRaw) : 999,
         row: i + 1
@@ -228,16 +234,6 @@
 
   /* ---------- views ---------- */
   function viewHome() {
-    if (!PRODUCTS.length) {
-      app.innerHTML = '' +
-        '<section class="hero">' +
-          '<span class="hero-kicker">دفع عند الاستلام</span>' +
-          '<h1>كل حاجة لبيتك،<br>واطلب في دقيقة.</h1>' +
-          '<p>جاري تحميل المنتجات… لو الصفحة فضلت كده، حدّثها.</p>' +
-          '<button class="btn btn-gold" type="button" onclick="location.reload()">حدّث الصفحة</button>' +
-        '</section>';
-      return;
-    }
     var cards = PRODUCTS.map(function (p) {
       return '' +
         '<article class="card">' +
@@ -341,7 +337,7 @@
         '<div class="pd-gallery">' + gallery(p) + '</div>' +
         '<div>' +
           '<h1>' + esc(p.name) + ' ' + stockNote(p) + '</h1>' +
-          (p.longDesc ? '' : '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>') +
+          '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
           (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<span class="field-label">اختار العرض</span>' +
           '<div id="opts">' + opts + '</div>' +

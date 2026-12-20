@@ -82,6 +82,8 @@ function parseRows(text) {
 }
 
 function slugFromRow(r) {
+  const explicit = String(r[12] || '').trim();
+  if (explicit) return explicit;
   const src = String(r[8] || r[2] || '').trim();
   return src.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-\d+$/, '')
     .toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
