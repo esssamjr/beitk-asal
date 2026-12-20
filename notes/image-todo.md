@@ -37,3 +37,15 @@ rechargeable-fan, petitfour-maker — اتركبوا برضه (12 من 13).
 
 ## تنضيف
 اتمسحت نسخ products (2..5).csv القديمة من روت الريبو.
+
+## الفيديوهات — 2026-12-21
+- اتوصلوا 3 منتجات: `shower-head` → `videos/shower-v5-fast.mp4`، `portable-heater` → `videos/heater-1500w.mp4`، `gas-indicator` → `videos/gas-indicator.mp4`. الأسعار ما اتلمستش.
+- `shower-v5.mp4` الأصلي الـ moov بتاعه في آخر الملف (مش faststart)، يعني الموبايل كان هيستنى تحميل 10 ميجا قبل ما يبدأ. عملت نسخة faststart بنفس المحتوى: `videos/shower-v5-fast.mp4` (10,013,271 بايت). الملف القديم سايب زي ما هو، و`shower-v4.mp4` كمان.
+- التحقق على موبايل (390×844): الفيديو بيشتغل فعلاً (playing، readyState 4، 1080×1920)، والـposter بيبان (صورة المنتج المربعة، لأن app.js بياخد poster من الصورة الأساسية).
+
+## أغلفة الريلز — images/reels/ (سوشيال بس، مش مربوطة بأي صفحة)
+11 غلاف 1080×1920، كلهم بيرجعوا 200 على الموقع وبمقاس مطابق:
+fruit-washer, mop-spray, portable-slicer, gas-indicator, electric-peeler, faucet-filter,
+electric-pan, spice-dispenser, rotary-grater, portable-heater, kitchen-5in1.
+- استثناء في الاسم: `kitchen-5in1-cover (2).jpg` — صفحة رفع GitHub بتضيف رقم للاسم لو فيه ملف قريب منه في نفس المجلد. المحتوى هو النسخة المكبّرة الصح (85,485 بايت).
+- لسه في أغلفة جاية من المصمم.
