@@ -48,5 +48,8 @@ if (fs.existsSync(videosDir)) {
   fs.cpSync(videosDir, path.join(out, 'videos'), { recursive: true });
 }
 
+/* انسخ الصور المحلية كمان */
+if (fs.existsSync(path.join(root, 'images'))) fs.cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
+
 console.log('copied videos/ into dist');
 console.log('built dist/ — index.html ' + html.length + ' bytes, inline csv ' + csv.length + ' chars, products.csv NOT copied');
