@@ -30,6 +30,7 @@
 
   /* ---------- state ---------- */
   var PRODUCTS = FALLBACK.slice();
+  var CONTENT = {};
   var loaded = false;
   var CART = readCart();
   var LAST_ORDER = null;
@@ -150,6 +151,7 @@
       out.push({
         name: name,
         desc: get(1),
+        longDesc: (CONTENT[name] && CONTENT[name].desc) ? CONTENT[name].desc : '',
         image: normalizeImage(get(2)),
         image2: normalizeImage(get(8)),
         image3: normalizeImage(get(9)),
@@ -174,6 +176,19 @@
             url.match(/docs\.google\.com\/[^\s]*[?&]id=([-\w]{10,})/);
     if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
     return url;
+  }
+
+  /* الوصف الطويل والميتا لكل منتج — ملف منفصل عشان الصفحات تفضل خفيفة */
+  function loadContent(cb) {
+    if (typeof window !== 'undefined' && window.__CONTENT) { CONTENT = window.__CONTENT; cb(); return; }
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    var opts = { cache: 'force-cache' };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch('content.json', opts)
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (obj) { clearTimeout(timer); CONTENT = obj || {}; cb(); })
+      .catch(function () { clearTimeout(timer); cb(); });
   }
 
   function loadProducts(cb) {
@@ -321,6 +336,7 @@
         '<div>' +
           '<h1>' + esc(p.name) + ' ' + stockNote(p) + '</h1>' +
           '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
+          (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<span class="field-label">اختار العرض</span>' +
           '<div id="opts">' + opts + '</div>' +
           '<div class="buy-row">' +
@@ -646,6 +662,20 @@
     paintCount();
   }
 
+  function viewPage(key) {
+    var pages = (typeof window !== 'undefined' && window.__PAGES) ? window.__PAGES : {};
+    var pg = pages[key];
+    if (!pg) { viewHome(); return; }
+    var body = (pg.body || []).map(function (par) { return '<p>' + esc(par) + '</p>'; }).join('');
+    app.innerHTML = '' +
+      '<a class="back" href="#/">← رجوع للمنتجات</a>' +
+      '<div class="page">' +
+        '<h1>' + esc(pg.heading || '') + '</h1>' +
+        '<div class="page-body">' + body + '</div>' +
+        '<a class="btn btn-gold" href="#/">اتفرج على المنتجات</a>' +
+      '</div>';
+  }
+
   /* ---------- router ---------- */
   function route() {
     if (!loaded) {
@@ -656,11 +686,14 @@
     /* /p/<slug>/ من غير هاش، عشان اللينك يبقى قصير ومقروء */
     var h = (location.hash || '').replace(/^#/, '');
     if (h === '') {
-      var m = String(location.pathname || '').match(/^\/p\/([^\/]+)\/?$/);
+      var path = String(location.pathname || '');
+      var m = path.match(/^\/p\/([^\/]+)\/?$/);
       if (m) { try { h = '/p/' + decodeURIComponent(m[1]); } catch (e) { h = '/p/' + m[1]; } }
+      else if (/^\/(about|shipping|returns)\/?$/.test(path)) { h = '/' + path.replace(/\//g, ''); }
     }
     if (h === '') h = '/';
     if (h.indexOf('/p/') === 0) { viewProduct(h.slice(3)); }
+    else if (h === '/about' || h === '/shipping' || h === '/returns') { viewPage(h.slice(1)); }
     else if (h === '/cart') { viewCart(); }
     else if (h === '/done') { viewDone(); }
     else { viewHome(); }
@@ -680,9 +713,11 @@
   /* ---------- boot ---------- */
   paintCount();
   route();
-  loadProducts(function (list) {
-    if (list) { PRODUCTS = list; }
-    loaded = true;
-    route();
+  loadContent(function () {
+    loadProducts(function (list) {
+      if (list) { PRODUCTS = list; }
+      loaded = true;
+      route();
+    });
   });
 })();

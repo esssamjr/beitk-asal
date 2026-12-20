@@ -285,3 +285,14 @@ details.faq p{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.7}
 .chip-low{background:#FDECEA;border-color:#F5C6C1;color:#8C2F27}
 .chip-out{background:#EFEFEF;border-color:#DDD;color:#666}
 h1 .chip{font-size:11px;vertical-align:middle;margin-inline-start:6px;font-weight:600}
+
+.foot-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.foot-links a{font-size:13.5px;color:var(--green);border-bottom:1px solid transparent;padding-bottom:1px}
+.foot-links a:hover{border-bottom-color:var(--gold-2)}
+.page{max-width:760px;margin:0 auto}
+.page h1{font-size:24px;color:var(--green);margin:6px 0 14px}
+.page-body p{font-size:15.5px;line-height:1.9;color:#3C4A44;margin:0 0 14px}
+.page .btn{margin-top:8px}
+.pd-long{margin:0 0 18px;border-top:1px solid var(--line);padding-top:14px}
+.pd-long p{font-size:14.5px;line-height:1.9;color:#3C4A44;margin:0 0 10px}
+.pd-long p:first-child{color:#2A3631}
