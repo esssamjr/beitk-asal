@@ -42,4 +42,11 @@ fs.writeFileSync(path.join(out, 'app.js'), app);
 fs.writeFileSync(path.join(out, 'style.css'), css);
 if (robots) fs.writeFileSync(path.join(out, 'robots.txt'), robots);
 
+/* انسخ مجلد الفيديوهات جوه dist عشان المنتجات تتخدم من نفس الموقع */
+const videosDir = path.join(root, 'videos');
+if (fs.existsSync(videosDir)) {
+  fs.cpSync(videosDir, path.join(out, 'videos'), { recursive: true });
+}
+
+console.log('copied videos/ into dist');
 console.log('built dist/ — index.html ' + html.length + ' bytes, inline csv ' + csv.length + ' chars, products.csv NOT copied');
