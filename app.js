@@ -185,9 +185,9 @@
     if (typeof window !== 'undefined' && window.__CONTENT) { CONTENT = window.__CONTENT; cb(); return; }
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-    var opts = { cache: 'force-cache' };
+    var opts = { cache: 'no-store' };
     if (ctrl) opts.signal = ctrl.signal;
-    fetch('content.json', opts)
+    fetch('content.json?v=' + Date.now(), opts)
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (obj) { clearTimeout(timer); CONTENT = obj || {}; cb(); })
       .catch(function () { clearTimeout(timer); cb(); });
