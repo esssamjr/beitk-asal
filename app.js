@@ -310,9 +310,25 @@
       }).join('') + '</div>';
     }
     if (p.video) {
-      html += '<div class="reel"><video src="' + esc(p.video) + '" controls playsinline preload="none" poster="' + esc(p.image || '') + '"></video></div>';
+      var cover = 'images/reels/' + slugOf(p) + '-cover.jpg';
+      html += '<div class="reel"><video class="reel-v" data-cover="' + esc(cover) + '" src="' + esc(p.video) + '" controls playsinline preload="none" poster="' + esc(p.image || '') + '"></video></div>';
     }
     return html;
+  }
+
+  /* غلاف الريل: لو موجود في images/reels/<slug>-cover.jpg بيبقى هو الـposter، وإلا الصورة المربعة */
+  function applyReelCovers() {
+    var vids = document.querySelectorAll('video.reel-v[data-cover]');
+    Array.prototype.forEach.call(vids, function (v) {
+      var src = v.getAttribute('data-cover');
+      if (!src) return;
+      var probe = new Image();
+      probe.onload = function () {
+        v.setAttribute('poster', src);
+        v.classList.add('has-cover');
+      };
+      probe.src = src;
+    });
   }
 
   function stockNote(p) {
@@ -354,6 +370,8 @@
         '<div><span class="sb-price" id="sbPrice">' + money(p.options[0].price) + '</span><small>الدفع عند الاستلام</small></div>' +
         '<button class="btn btn-gold" type="button" data-action="order-now">اطلب دلوقتي</button>' +
       '</div>';
+
+    applyReelCovers();
 
     var state = { i: 0, qty: 1 };
     function paint() {
