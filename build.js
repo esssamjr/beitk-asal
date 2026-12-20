@@ -49,6 +49,7 @@ fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.writeFileSync(path.join(out, 'app.js'), app);
 fs.writeFileSync(path.join(out, 'style.css'), css);
 if (robots) fs.writeFileSync(path.join(out, 'robots.txt'), robots);
+try { fs.copyFileSync(path.join(root, '_headers'), path.join(out, '_headers')); } catch (e) {}
 fs.writeFileSync(path.join(out, 'content.json'), JSON.stringify(content));
 fs.writeFileSync(path.join(out, 'pages.json'), JSON.stringify(pages));
 
