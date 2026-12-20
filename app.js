@@ -9,13 +9,9 @@
 
   /* fallback catalogue: used only if the sheet cannot be reached,
      so the page never renders empty */
-  var FALLBACK = [
-    { name: 'ماكينة الحشو', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }, { label: 'اتنين', price: 649 }] },
-    { name: 'المفصلة', desc: '', image: '', options: [{ label: 'اتنين', price: 649 }] },
-    { name: 'الاسبراي', desc: '', image: '', options: [{ label: '٣ عبوات', price: 599 }] },
-    { name: 'القطاعة', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }] },
-    { name: 'المناديل', desc: '', image: '', options: [{ label: 'اتنين', price: 499 }, { label: 'تلاتة', price: 599 }] }
-  ];
+  /* مفيش كتالوج بديل مكتوب بالإيد هنا بقصد: لو الصفحة اتحمّلت من كاش قديم
+     أو المنتجات مقدرتش تتحمّل، منعرضش منتجات أو أسعار غلط — بنعرض رسالة تحديث */
+  var FALLBACK = [];
 
   /* ---------- shipping ---------- */
   var TIERS = [
@@ -232,6 +228,16 @@
 
   /* ---------- views ---------- */
   function viewHome() {
+    if (!PRODUCTS.length) {
+      app.innerHTML = '' +
+        '<section class="hero">' +
+          '<span class="hero-kicker">دفع عند الاستلام</span>' +
+          '<h1>كل حاجة لبيتك،<br>واطلب في دقيقة.</h1>' +
+          '<p>جاري تحميل المنتجات… لو الصفحة فضلت كده، حدّثها.</p>' +
+          '<button class="btn btn-gold" type="button" onclick="location.reload()">حدّث الصفحة</button>' +
+        '</section>';
+      return;
+    }
     var cards = PRODUCTS.map(function (p) {
       return '' +
         '<article class="card">' +
@@ -335,7 +341,7 @@
         '<div class="pd-gallery">' + gallery(p) + '</div>' +
         '<div>' +
           '<h1>' + esc(p.name) + ' ' + stockNote(p) + '</h1>' +
-          '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
+          (p.longDesc ? '' : '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>') +
           (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<span class="field-label">اختار العرض</span>' +
           '<div id="opts">' + opts + '</div>' +
