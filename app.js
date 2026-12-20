@@ -353,8 +353,6 @@
         '<div class="pd-gallery">' + gallery(p) + '</div>' +
         '<div>' +
           '<h1>' + esc(p.name) + ' ' + stockNote(p) + '</h1>' +
-          '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
-          (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<span class="field-label">اختار العرض</span>' +
           '<div id="opts">' + opts + '</div>' +
           '<div class="buy-row">' +
@@ -362,6 +360,8 @@
             '<div class="buy-total"><span id="lineTotal">' + money(p.options[0].price) + '</span><small>الإجمالي قبل الشحن</small></div>' +
           '</div>' +
           '<button class="btn btn-gold" data-action="order-now">اطلب دلوقتي</button>' +
+          '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
+          (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<p class="micro">' + CHECK + ' الدفع عند الاستلام — التوصيل 2-5 أيام عمل</p>' +
           '<p class="micro">' + CHECK + ' بنكلمك للتأكيد قبل الشحن</p>' +
         '</div>' +
