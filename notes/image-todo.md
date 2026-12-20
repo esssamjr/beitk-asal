@@ -16,6 +16,17 @@
 - **الوصف:** اتشال أول سطر من الوصف الطويل في كل الـ45 منتج (كان مكرر مع الوصف القصير تحت الاسم).
 - **spray:** الوصف بيقول «حسب الخيار اللي بيختاره» بدل «عبوة واحدة»، لحد ما يتأكد عدد العبوات في الخيار (٣ عبوات).
 
-## محتاج صور من المصمم (13 منتج صورتهم الأساسية لسه بوستر)
-portable-blender, portable-slicer, portable-heater, cooling-fan, cool-clean, moquette-mop-set,
-corner-stand, rechargeable-fan, gas-indicator, frosted-spray, crepe-maker, petitfour-maker, waterproof-tape
+## اتركبوا 2026-12-21 (صور المصمم النضيفة بقت الأساسية)
+portable-slicer, cooling-fan, moquette-mop-set, corner-stand, portable-heater, cool-clean,
+gas-indicator, frosted-spray, crepe-maker, waterproof-tape — كلها `images/<slug>-1.jpg` (1080×1080).
+التحقق: كل صفحة على beitk-asal.pages.dev بتعرض المسار المحلي، وكل ملف بيرجع 200 بمقاس مطابق.
+
+## قرارات محتاجة رد
+- **portable-blender:** صورة المصمم الجديدة (dffe7163) خلاط موائد أبيض بشاشة ديجيتال، بينما المنتج عند التاجر عصّارة HR-902 محمولة بكوبات.
+  مش بتركب لحد ما يتأكد إن الخلاط الأبيض هو اللي بيتسلّم فعلاً.
+- **cooling-fan صورة تانية:** الموجود في الريبو `cooling-fan-2.jpg` كولاج 3 مراوح فيه شريط نص محروق — مرفوض بقاعدة الشريط المحروق.
+  محتاجين صورة غامقة نضيفة للموديل نفسه لو عايزين صورة تانية.
+- **gas-indicator:** الصورة فيها المنتج في علبة البيع بالكتابة الإنجليزية. مقبولة (مش زرار/بانر) لكن ممكن نجيب نسخة برة العلبة.
+
+## لسه محتاجين صور (2)
+rechargeable-fan, petitfour-maker
