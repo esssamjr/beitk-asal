@@ -49,3 +49,9 @@ fruit-washer, mop-spray, portable-slicer, gas-indicator, electric-peeler, faucet
 electric-pan, spice-dispenser, rotary-grater, portable-heater, kitchen-5in1.
 - استثناء في الاسم: `kitchen-5in1-cover (2).jpg` — صفحة رفع GitHub بتضيف رقم للاسم لو فيه ملف قريب منه في نفس المجلد. المحتوى هو النسخة المكبّرة الصح (85,485 بايت).
 - لسه في أغلفة جاية من المصمم.
+
+## تحديث 2026-12-21 (قرارات أحمد)
+- **غلاف الريل بقى هو poster الفيديو:** `app.js` بيجرّب `images/reels/<slug>-cover.jpg`؛ لو موجود بيحطه poster وبيكبّر البلوك لـ9:16 (`.reel video.has-cover`)، ولو مش موجود بيرجع للصورة المربعة. الأصول اتغيرت لـv=8 في index.html.
+- **أسماء الملفات:** صفحة رفع GitHub بتضيف رقم للاسم لو فيه ملف قريب منه موجود وقت الرفع. القاعدة: امسح القديم الأول، وبعدين ارفع بالاسم النضيف. `kitchen-5in1-cover.jpg` اتصحح كده (كان `(2)`).
+- **أغلفة موقوفة للتصحيح من المصمم:** rotary-grater، fruit-washer، kitchen-5in1. لما توصل النسخ الصح: مسح القديم + رفع بنفس الاسم، والبوستر بيتحدّث لوحده.
+- **التوكن:** مش مستخدم. الـvault مش بيرجّع القيمة للوكيل، والتوكن مش هيفيد غير في git push. الرفع مكمّل من صفحة GitHub.
