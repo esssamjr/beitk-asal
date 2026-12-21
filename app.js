@@ -157,6 +157,7 @@
         image2: normalizeImage(get(8)),
         image3: normalizeImage(get(9)),
         video: get(10),
+        youtube: ytId(get(13)),
         stock: (stockRaw !== '' && !isNaN(Number(stockRaw))) ? Number(stockRaw) : null,
         slug: get(12),
         options: options,
@@ -300,6 +301,15 @@
     return '<details class="faq"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>';
   }
 
+  /* معرّف يوتيوب: بنقبل الـID لوحده أو لينك كامل ونستخرج منه الـID */
+  function ytId(v) {
+    if (!v) return '';
+    var s = String(v).trim();
+    if (/^[\w-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+
   function gallery(p) {
     var imgs = [p.image, p.image2, p.image3].filter(Boolean);
     var html = '<div class="pd-media">' + media(p) + '</div>';
@@ -309,23 +319,30 @@
           '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></button>';
       }).join('') + '</div>';
     }
-    if (p.video) {
-      var cover = 'images/reels/' + slugOf(p) + '-cover.jpg';
+    var reelCover = 'images/reels/' + slugOf(p) + '-cover.jpg';
+    var playBtn = '<button type="button" class="reel-play" data-action="reel-toggle" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+    if (p.youtube) {
+      /* فيديو يوتيوب: غلاف + بادج، والـiframe مش بيتحمّل غير لما الزائر يضغط */
+      html += '<div class="reel reel-yt" data-yt="' + esc(p.youtube) + '">' +
+              '<img class="reel-poster" data-cover="' + esc(reelCover) + '" src="' + esc(p.image || '') + '" alt="">' +
+              '<button type="button" class="reel-play" data-action="reel-yt" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>';
+    } else if (p.video) {
       html += '<div class="reel"><video class="reel-v" data-cover="' + esc(cover) + '" data-action="reel-toggle" src="' + esc(p.video) + '" playsinline loop preload="none" poster="' + esc(p.image || '') + '"></video>' +
-              '<button type="button" class="reel-play" data-action="reel-toggle" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>';
+              playBtn + '</div>';
     }
     return html;
   }
 
   /* غلاف الريل: لو موجود في images/reels/<slug>-cover.jpg بيبقى هو الـposter، وإلا الصورة المربعة */
   function applyReelCovers() {
-    var vids = document.querySelectorAll('video.reel-v[data-cover]');
+    var vids = document.querySelectorAll('video.reel-v[data-cover], img.reel-poster[data-cover]');
     Array.prototype.forEach.call(vids, function (v) {
       var src = v.getAttribute('data-cover');
       if (!src) return;
       var probe = new Image();
       probe.onload = function () {
-        v.setAttribute('poster', src);
+        if (v.tagName === 'IMG') v.setAttribute('src', src);
+        else v.setAttribute('poster', src);
         v.classList.add('has-cover');
       };
       probe.src = src;
@@ -407,6 +424,15 @@
       if (a === 'qty') {
         state.qty = Math.max(1, Math.min(20, state.qty + Number(t.getAttribute('data-d'))));
         paint();
+      }
+      if (a === 'reel-yt') {
+        var box = t.closest('.reel');
+        if (!box || box.classList.contains('playing')) return;
+        var yid = box.getAttribute('data-yt');
+        if (!yid) return;
+        box.classList.add('playing');
+        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yid) + '?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="فيديو المنتج" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        return;
       }
       if (a === 'reel-toggle') {
         var rv = document.querySelector('.reel video');
