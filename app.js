@@ -536,7 +536,8 @@
       var left = FREE_SHIP_MIN - sub;
       var pct = Math.min(100, Math.round((sub / FREE_SHIP_MIN) * 100));
       return '<div class="shipbar-top"><span>باقي <b>' + money(left) + '</b> وتوصيلك يبقى مجاني</span><span>' + pct + '%</span></div>' +
-             '<div class="shipbar-track"><div class="shipbar-fill" style="width:' + pct + '%"></div></div>';
+             '<div class="shipbar-track"><div class="shipbar-fill" style="width:' + pct + '%"></div></div>' +
+             '<div class="shipbar-note">الشحن يبدأ من 95 ج.م حسب المحافظة — ومجاني فوق 999 ج.م</div>';
     }
 
     var govEl = document.getElementById('i-gov');
@@ -732,6 +733,12 @@
     var pg = pages[key];
     if (!pg) { viewHome(); return; }
     var body = (pg.body || []).map(function (par) { return '<p>' + esc(par) + '</p>'; }).join('');
+    if (pg.table && pg.table.length) {
+      body += '<div class="panel"><table class="ship-table"><thead><tr><th>المنطقة</th><th>المحافظات</th><th>الشحن</th></tr></thead><tbody>' +
+        pg.table.map(function (r) {
+          return '<tr><td>' + esc(r.area) + '</td><td>' + esc(r.govs) + '</td><td>' + esc(r.fee) + ' ج.م</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
     app.innerHTML = '' +
       '<a class="back" href="#/">← رجوع للمنتجات</a>' +
       '<div class="page">' +
