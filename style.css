@@ -267,6 +267,11 @@ details.faq p{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.7}
 .thumb-b img{width:100%;height:100%;object-fit:cover}
 .reel video{width:100%;border-radius:16px;border:1px solid var(--line);background:#000}
 .reel video.has-cover{aspect-ratio:9/16;height:70vh;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.reel{position:relative}
+.reel video{cursor:pointer}
+.reel-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:rgba(14,59,46,.82);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:opacity .2s}
+.reel-play svg{width:26px;height:26px;fill:#fff;margin-inline-start:3px}
+.reel.playing .reel-play{opacity:0;pointer-events:none}
 @media(min-width:820px){.reel video.has-cover{height:60vh}}
 .stickybuy{position:fixed;inset:auto 0 0;z-index:35;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,236,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .stickybuy .btn{width:auto;padding:12px 26px}
