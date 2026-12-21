@@ -311,7 +311,8 @@
     }
     if (p.video) {
       var cover = 'images/reels/' + slugOf(p) + '-cover.jpg';
-      html += '<div class="reel"><video class="reel-v" data-cover="' + esc(cover) + '" src="' + esc(p.video) + '" controls playsinline preload="none" poster="' + esc(p.image || '') + '"></video></div>';
+      html += '<div class="reel"><video class="reel-v" data-cover="' + esc(cover) + '" data-action="reel-toggle" src="' + esc(p.video) + '" playsinline loop preload="none" poster="' + esc(p.image || '') + '"></video>' +
+              '<button type="button" class="reel-play" data-action="reel-toggle" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>';
     }
     return html;
   }
@@ -402,6 +403,19 @@
       if (a === 'qty') {
         state.qty = Math.max(1, Math.min(20, state.qty + Number(t.getAttribute('data-d'))));
         paint();
+      }
+      if (a === 'reel-toggle') {
+        var rv = document.querySelector('.reel video');
+        var rw = document.querySelector('.reel');
+        if (rv) {
+          if (rv.paused) {
+            rv.play();
+            if (rw) rw.classList.add('playing');
+          } else {
+            rv.pause();
+            if (rw) rw.classList.remove('playing');
+          }
+        }
       }
       if (a === 'order-now') {
         addToCart(p, p.options[state.i], state.qty);
