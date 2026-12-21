@@ -327,7 +327,7 @@
               '<img class="reel-poster" data-cover="' + esc(reelCover) + '" src="' + esc(p.image || '') + '" alt="">' +
               '<button type="button" class="reel-play" data-action="reel-yt" aria-label="تشغيل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>';
     } else if (p.video) {
-      html += '<div class="reel"><video class="reel-v" data-cover="' + esc(cover) + '" data-action="reel-toggle" src="' + esc(p.video) + '" playsinline loop preload="none" poster="' + esc(p.image || '') + '"></video>' +
+      html += '<div class="reel"><video class="reel-v" data-cover="' + esc(reelCover) + '" data-action="reel-toggle" src="' + esc(p.video) + '" playsinline loop preload="none" poster="' + esc(p.image || '') + '"></video>' +
               playBtn + '</div>';
     }
     return html;
