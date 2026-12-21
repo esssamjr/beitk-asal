@@ -309,3 +309,4 @@ h1 .chip{font-size:11px;vertical-align:middle;margin-inline-start:6px;font-weigh
 .pd-long{margin:0 0 18px;border-top:1px solid var(--line);padding-top:14px}
 .pd-long p{font-size:14.5px;line-height:1.9;color:#3C4A44;margin:0 0 10px}
 .pd-long p:first-child{color:#2A3631}
+.shipbar-note{font-size:12px;color:var(--muted,#6b6b6b);margin-top:8px;line-height:1.6}
