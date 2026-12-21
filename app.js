@@ -373,6 +373,10 @@
       '</div>';
 
     applyReelCovers();
+    Array.prototype.forEach.call(document.querySelectorAll('.reel video'), function (v) {
+      v.addEventListener('pause', function () { var w = v.closest('.reel'); if (w) w.classList.remove('playing'); });
+      v.addEventListener('ended', function () { var w = v.closest('.reel'); if (w) w.classList.remove('playing'); });
+    });
 
     var state = { i: 0, qty: 1 };
     function paint() {
@@ -409,8 +413,9 @@
         var rw = document.querySelector('.reel');
         if (rv) {
           if (rv.paused) {
-            rv.play();
             if (rw) rw.classList.add('playing');
+            var pr = rv.play();
+            if (pr && pr.catch) pr.catch(function () { if (rw) rw.classList.remove('playing'); });
           } else {
             rv.pause();
             if (rw) rw.classList.remove('playing');
