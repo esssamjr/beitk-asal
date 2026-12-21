@@ -10,11 +10,14 @@
   /* fallback catalogue: used only if the sheet cannot be reached,
      so the page never renders empty */
   var FALLBACK = [
-    { name: 'ماكينة الحشو', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }, { label: 'اتنين', price: 649 }] },
-    { name: 'المفصلة', desc: '', image: '', options: [{ label: 'اتنين', price: 649 }] },
-    { name: 'الاسبراي', desc: '', image: '', options: [{ label: '٣ عبوات', price: 599 }] },
-    { name: 'القطاعة', desc: '', image: '', options: [{ label: 'واحدة', price: 499 }] },
-    { name: 'المناديل', desc: '', image: '', options: [{ label: 'اتنين', price: 499 }, { label: 'تلاتة', price: 599 }] }
+    { name: 'ماكينة الحشو', desc: 'احشي المحشي والسجق بسرعة ومن غير بهدلة', image: 'images/filling-1.jpg', slug: 'filling', options: [{ label: 'واحدة', price: 399 }, { label: 'اتنين', price: 649 }] },
+    { name: 'المفصلة', desc: 'بابك يقفل لوحده بهدوء من غير خبط', image: 'images/hinge-1.jpg', slug: 'hinge', options: [{ label: 'اتنين', price: 449 }] },
+    { name: 'الاسبراي', desc: 'رش وامسح ودهون البوتاجاز تروح من غير دعك', image: 'images/spray-1.jpg', slug: 'spray', options: [{ label: '٣ عبوات', price: 649 }] },
+    { name: 'القطاعة', desc: 'قطّع الخضار في ثواني من غير سكينة', image: 'images/chopper-1.jpg', slug: 'chopper', options: [{ label: 'واحدة', price: 499 }] },
+    { name: 'المناديل', desc: 'مناديل مطبخ تتغسل وتستعمل تاني بدل الورق', image: 'images/towels-1.jpg', slug: 'towels', options: [{ label: 'اتنين', price: 599 }, { label: 'تلاتة', price: 799 }] },
+    { name: 'غسالة الفواكه والخضروات', desc: 'اغسل الخضار والفاكهة بسرعة ومن غير مجهود', image: 'images/fruit-washer-1.jpg', slug: 'fruit-washer', options: [{ label: 'واحدة', price: 649 }] },
+    { name: 'فلتر الحنفية', desc: 'مياه أنضف من حنفية المطبخ وتركيبه سهل', image: 'images/faucet-filter-1.jpg', slug: 'faucet-filter', options: [{ label: 'واحدة', price: 499 }] },
+    { name: 'ماكينة التقشير الكهربائية', desc: 'قشّر البطاطس والخضار في ثواني من غير تعب', image: 'images/electric-peeler-1.jpg', slug: 'electric-peeler', options: [{ label: 'واحدة', price: 499 }] }
   ];
 
   /* ---------- shipping ---------- */
