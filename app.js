@@ -250,7 +250,7 @@
     if (!launchActive()) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     el.className = 'launch-bar';
-    el.innerHTML = '<div class="wrap">عرض الإطلاق: التوصيل علينا لأي أوردر ' + FREE_SHIP_MIN + ' جنيه أو أكتر</div>';
+    el.innerHTML = '<div class="wrap">عرض الإطلاق: التوصيل علينا لأي أوردر ' + FREE_SHIP_MIN + ' جنيه أو أكتر — لمدة ٧ أيام</div>';
   }
 
   function viewHome() {
@@ -752,7 +752,11 @@
     var pages = (typeof window !== 'undefined' && window.__PAGES) ? window.__PAGES : {};
     var pg = pages[key];
     if (!pg) { viewHome(); return; }
-    var body = (pg.body || []).map(function (par) { return '<p>' + esc(String(par).replace(/\{\{FREE_SHIP_MIN\}\}/g, String(FREE_SHIP_MIN))) + '</p>'; }).join('');
+    var launchNote = launchActive() ? 'العرض لمدة ٧ أيام. ' : '';
+    var body = (pg.body || []).map(function (par) {
+      var t = String(par).replace(/\{\{FREE_SHIP_MIN\}\}/g, String(FREE_SHIP_MIN)).replace(/\{\{LAUNCH_NOTE\}\}/g, launchNote);
+      return '<p>' + esc(t) + '</p>';
+    }).join('');
     if (pg.table && pg.table.length) {
       body += '<div class="panel"><table class="ship-table"><thead><tr><th>المنطقة</th><th>المحافظات</th><th>الشحن</th></tr></thead><tbody>' +
         pg.table.map(function (r) {
