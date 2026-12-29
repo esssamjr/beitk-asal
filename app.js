@@ -4,7 +4,14 @@
 
   /* ---------- config ---------- */
   var CSV_URL = 'products.csv';
-  var FREE_SHIP_MIN = 999;   /* free delivery from this subtotal */
+  /* عرض الإطلاق — مفتاح واحد. للرجوع: خلي on: false (وبيرجع الحد 999 لوحده) */
+  var LAUNCH_OFFER = { on: true, freeShipMin: 599, endsAt: '2027-01-05T00:00:00+02:00' };
+  function launchActive() {
+    if (!LAUNCH_OFFER.on) return false;
+    var end = Date.parse(LAUNCH_OFFER.endsAt);
+    return isNaN(end) ? true : Date.now() < end;
+  }
+  var FREE_SHIP_MIN = launchActive() ? LAUNCH_OFFER.freeShipMin : 999;   /* free delivery from this subtotal */
   var META_PIXEL_ID = '';    /* left blank until Ahmed sends the Pixel ID */
 
   /* fallback catalogue: used only if the sheet cannot be reached,
@@ -237,6 +244,15 @@
   }
 
   /* ---------- views ---------- */
+  function renderLaunchBar() {
+    var el = document.getElementById('launchBar');
+    if (!el) return;
+    if (!launchActive()) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.className = 'launch-bar';
+    el.innerHTML = '<div class="wrap">عرض الإطلاق: التوصيل علينا لأي أوردر ' + FREE_SHIP_MIN + ' جنيه أو أكتر</div>';
+  }
+
   function viewHome() {
     var cards = PRODUCTS.map(function (p) {
       return '' +
@@ -384,6 +400,7 @@
           '<p class="pd-desc">' + esc(p.desc || DEFAULT_DESC) + '</p>' +
           (p.longDesc ? '<div class="pd-long">' + p.longDesc.split(/(?<=[.!\u061F])\s+/).map(function (sent) { return '<p>' + esc(sent) + '</p>'; }).join('') + '</div>' : '') +
           '<p class="micro">' + CHECK + ' الدفع عند الاستلام — التوصيل 2-5 أيام عمل</p>' +
+          (launchActive() ? '<p class="micro launch-note">التوصيل مجاني فوق ' + FREE_SHIP_MIN + ' ج.م</p>' : '') +
           '<p class="micro">' + CHECK + ' بنكلمك للتأكيد قبل الشحن</p>' +
         '</div>' +
       '</div>' +
@@ -540,7 +557,7 @@
       var pct = Math.min(100, Math.round((sub / FREE_SHIP_MIN) * 100));
       return '<div class="shipbar-top"><span>باقي <b>' + money(left) + '</b> وتوصيلك يبقى مجاني</span><span>' + pct + '%</span></div>' +
              '<div class="shipbar-track"><div class="shipbar-fill" style="width:' + pct + '%"></div></div>' +
-             '<div class="shipbar-note">الشحن يبدأ من 95 ج.م حسب المحافظة — ومجاني فوق 999 ج.م</div>';
+             '<div class="shipbar-note">الشحن يبدأ من 95 ج.م حسب المحافظة — ومجاني فوق ' + FREE_SHIP_MIN + ' ج.م</div>';
     }
 
     var govEl = document.getElementById('i-gov');
@@ -787,6 +804,7 @@
 
   /* ---------- boot ---------- */
   paintCount();
+  renderLaunchBar();
   route();
   loadContent(function () {
     loadProducts(function (list) {
