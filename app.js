@@ -752,7 +752,7 @@
     var pages = (typeof window !== 'undefined' && window.__PAGES) ? window.__PAGES : {};
     var pg = pages[key];
     if (!pg) { viewHome(); return; }
-    var body = (pg.body || []).map(function (par) { return '<p>' + esc(par) + '</p>'; }).join('');
+    var body = (pg.body || []).map(function (par) { return '<p>' + esc(String(par).replace(/\{\{FREE_SHIP_MIN\}\}/g, String(FREE_SHIP_MIN))) + '</p>'; }).join('');
     if (pg.table && pg.table.length) {
       body += '<div class="panel"><table class="ship-table"><thead><tr><th>المنطقة</th><th>المحافظات</th><th>الشحن</th></tr></thead><tbody>' +
         pg.table.map(function (r) {
